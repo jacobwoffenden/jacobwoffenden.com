@@ -15,4 +15,5 @@ runs:
       shell: bash
       env:
         ZOLA_VERSION: ${{ inputs.version }}
-      run: bash "${{ github.action_path }}/install-zola.sh"
+        ACTION_PATH: ${{ github.action_path }}
+      run: bash "${ACTION_PATH}/install-zola.sh"
