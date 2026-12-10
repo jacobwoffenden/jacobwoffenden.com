@@ -18,7 +18,7 @@ concurrency:
 jobs:
   deploy:
     if: github.actor != 'dependabot[bot]'
-    name: ${{ github.event_name == 'push' && '🚀 Deploy Production' || '🧪 Deploy Preview' }}
+    name: ${{ github.event_name == 'push' && 'Production' || 'Preview' }}
     runs-on: ubuntu-slim
     permissions:
       contents: read
