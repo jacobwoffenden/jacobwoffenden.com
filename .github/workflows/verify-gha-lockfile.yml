@@ -1,0 +1,26 @@
+---
+name: Verify GitHub Actions Lockfile
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions: {}
+
+jobs:
+  verify-gha-lockfile:
+    name: Verify GitHub Actions Lockfile
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        id: checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify GitHub Actions Lockfile
+        id: verify_gha_lockfile
+        uses: github/gh-actions-lock@verify/v0.5.1
