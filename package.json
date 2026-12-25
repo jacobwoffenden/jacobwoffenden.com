@@ -14,7 +14,7 @@
     "wrangler-deploy": "wrangler pages deploy --branch $(git branch --show-current | sed 's|/|-|g') --commit-dirty=true"
   },
   "devDependencies": {
-    "prettier": "3.10.2",
+    "prettier": "3.10.3",
     "wrangler": "4.173.1"
   }
 }
