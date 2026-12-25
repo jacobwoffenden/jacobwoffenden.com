@@ -23,9 +23,11 @@ jobs:
     permissions:
       contents: read
       deployments: write
+    env:
+      SITE_URL: ${{ github.event_name == 'push' && 'https://jacobwoffenden.com' || 'https://jacobwoffenden.dev' }}
     environment:
       name: ${{ github.event_name == 'push' && 'production' || 'preview' }}
-      url: ${{ github.event_name == 'push' && 'https://jacobwoffenden.com' || steps.deploy_preview.outputs.deployment-url }}
+      url: ${{ env.SITE_URL }}
     steps:
       - name: Checkout
         id: checkout
@@ -40,7 +42,7 @@ jobs:
       - name: Build
         id: build
         working-directory: site
-        run: zola build
+        run: zola build --base-url "$SITE_URL"
 
       - name: Deploy Preview
         id: deploy_preview
@@ -49,7 +51,7 @@ jobs:
         with:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          command: pages deploy site/public --branch ${{ github.head_ref }} --commit-dirty=true --commit-hash ${{ github.sha }}
+          command: pages deploy site/public --branch preview --commit-dirty=true --commit-hash ${{ github.sha }}
 
       - name: Deploy Production
         id: deploy_production
